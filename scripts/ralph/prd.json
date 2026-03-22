@@ -174,7 +174,7 @@
         "The new card will show the exporting amount going back into the grid."
       ],
       "priority": 12,
-      "passes": false,
+      "passes": true,
       "notes": ""
     }
   ]

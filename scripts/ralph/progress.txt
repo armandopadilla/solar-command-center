@@ -1,3 +1,14 @@
+## 2026-03-22 - US-012
+- Added 4th "Grid Export" card to `src/frontend/src/components/MetricCards.tsx`
+- Grid Export shows `max(0, netW)` — the surplus power being sent back to the grid
+- Card has green border when actively exporting (>0W), neutral otherwise
+- Grid layout updated from `sm:grid-cols-3` to `sm:grid-cols-2 lg:grid-cols-4` for 4-card row
+- Card includes tooltip describing grid export behavior
+- **Learnings for future iterations:**
+  - When expanding from 3 to 4 cards, use `sm:grid-cols-2 lg:grid-cols-4` to avoid cramping on tablet
+  - Grid Export is a derived value: `max(0, production - consumption)`
+---
+
 ## 2026-03-22 - US-011
 - Added tooltip (?) button to top-right corner of each MetricCard in `src/frontend/src/components/MetricCards.tsx`
 - Clicking the icon opens a modal overlay (`TooltipOverlay`) with a title and description of what the card measures
