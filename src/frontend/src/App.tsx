@@ -5,6 +5,7 @@ import { MetricCards } from './components/MetricCards'
 import { PanelStatus } from './components/PanelStatus'
 import { InverterGrid } from './components/InverterGrid'
 import { SupervisorHealth } from './components/SupervisorHealth'
+import { EnergyFlow } from './components/EnergyFlow'
 
 const REFRESH_INTERVAL_MS = 30_000
 
@@ -73,6 +74,7 @@ export default function App() {
           </div>
         ) : data ? (
           <>
+            <EnergyFlow summary={data.summary} />
             <MetricCards summary={data.summary} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <PanelStatus panels={data.summary.panels} />
