@@ -1,0 +1,143 @@
+{
+  "project": "Solar Command",
+  "branchName": "ralph/frontend-dashboard",
+  "description": "Solar Command Center - React/TypeScript dashboard for real-time SunPower PVS6 solar system monitoring",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Scaffold Vite + React + TypeScript + TailwindCSS frontend",
+      "description": "As a developer, I need a frontend project scaffold so that I have a working base to build the dashboard on.",
+      "acceptanceCriteria": [
+        "Create src/frontend/ with Vite + React + TypeScript project (vite.config.ts, tsconfig.json, package.json)",
+        "TailwindCSS v3 installed and configured (tailwind.config.js, postcss.config.js)",
+        "index.html, src/main.tsx, and src/App.tsx exist with minimal boilerplate",
+        "Running `npm run dev` from src/frontend/ starts the dev server without errors",
+        "Running `npm run build` from src/frontend/ produces a dist/ folder without errors",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Backend is already running at http://localhost:8000. Frontend dev server should proxy API calls or use the full URL."
+    },
+    {
+      "id": "US-002",
+      "title": "Create TypeScript API client and data types",
+      "description": "As a developer, I need typed API functions for all backend endpoints so that components can fetch solar data safely.",
+      "acceptanceCriteria": [
+        "Create src/frontend/src/api/solarApi.ts with typed fetch functions for: fetchSummary(), fetchSupervisor(), fetchInverters(), fetchMeters()",
+        "Create src/frontend/src/types/solar.ts with interfaces: SolarSummary, SupervisorInfo, Inverter, Meter matching the backend response shapes",
+        "API base URL defaults to http://localhost:8000 and is configurable via VITE_API_URL env var",
+        "All functions return typed Promises and throw on non-ok responses",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Backend response shapes are in src/backend/main.py. Key fields: power_w, power_kw, lifetime_kwh, is_producing, state, meter_type."
+    },
+    {
+      "id": "US-003",
+      "title": "Build production/consumption/net-grid metric cards",
+      "description": "As a homeowner, I want to see current solar production, home consumption, and net grid usage prominently so that I can understand my energy balance at a glance.",
+      "acceptanceCriteria": [
+        "Create src/frontend/src/components/MetricCards.tsx",
+        "Shows three cards: 'Solar Production' (current_w from production meter), 'Home Consumption' (current_w from consumption meter), 'Net Grid' (production minus consumption, positive=exporting, negative=importing)",
+        "Each card displays value in watts (< 1000W) or kilowatts (>= 1000W) with appropriate unit label",
+        "Net Grid card uses green color when exporting, red when importing",
+        "Component accepts SolarSummary as a prop",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Build panel status overview component",
+      "description": "As a homeowner, I want to see how many panels are online vs offline so that I can quickly spot system issues.",
+      "acceptanceCriteria": [
+        "Create src/frontend/src/components/PanelStatus.tsx",
+        "Displays total panel count, online count, and offline count",
+        "Shows a simple visual indicator (e.g. green/red counts with icons)",
+        "If offline_serials list is non-empty, list the offline serial numbers",
+        "Component accepts SolarSummary panels data as props",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Build inverter cards grid",
+      "description": "As a homeowner, I want to see each panel's individual output so that I can identify underperforming panels.",
+      "acceptanceCriteria": [
+        "Create src/frontend/src/components/InverterGrid.tsx",
+        "Renders a responsive grid of cards, one per inverter",
+        "Each card shows: serial number (last 6 chars), current power (W), state, heatsink temp (°C), lifetime kWh",
+        "Cards for non-producing inverters are visually distinct (e.g. grayed out or red border)",
+        "Grid is responsive: 2 columns on mobile, 3-4 on tablet, 4-6 on desktop",
+        "Component accepts Inverter[] as prop",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Build supervisor health section",
+      "description": "As a homeowner, I want to see the PVS6 gateway status so that I know the monitoring hub is healthy.",
+      "acceptanceCriteria": [
+        "Create src/frontend/src/components/SupervisorHealth.tsx",
+        "Displays: firmware version, uptime (human-readable), CPU load (%), memory used (KB), flash available (KB), comm errors",
+        "State field shown with green color for 'working' state, yellow/red for others",
+        "Last data time displayed in local timezone",
+        "Component accepts SupervisorInfo as prop",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Assemble full dashboard with auto-refresh",
+      "description": "As a homeowner, I want a single dashboard page that shows all solar data and refreshes automatically so that I always see live information.",
+      "acceptanceCriteria": [
+        "Update src/frontend/src/App.tsx to compose MetricCards, PanelStatus, InverterGrid, and SupervisorHealth",
+        "On mount, fetch data from fetchSummary(), fetchSupervisor(), and fetchInverters() in parallel",
+        "Auto-refresh all data every 30 seconds using setInterval",
+        "Show a loading state on initial load",
+        "Show an error banner if any API call fails (with last successful data still visible if available)",
+        "Display 'Last updated: HH:MM:SS' timestamp that updates on each refresh",
+        "Page title: 'Solar Command Center'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Use Promise.all for parallel fetches. Clear interval on component unmount."
+    },
+    {
+      "id": "US-008",
+      "title": "Responsive layout and visual polish",
+      "description": "As a homeowner, I want the dashboard to look clean and work on both my desktop and phone so that I can check it from anywhere.",
+      "acceptanceCriteria": [
+        "Overall layout uses a dark theme (dark gray/slate background, white text) appropriate for a monitoring dashboard",
+        "Header bar with 'Solar Command Center' title and last-updated timestamp",
+        "Sections are stacked vertically on mobile, side-by-side where appropriate on desktop (md: breakpoint)",
+        "MetricCards are always displayed as a row of 3 (stacked on xs, row on sm+)",
+        "No horizontal scroll on any viewport width from 375px to 1440px",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "Use TailwindCSS responsive prefixes (sm:, md:, lg:). Target breakpoints: mobile 375px, tablet 768px, desktop 1280px."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+## Codebase Patterns
+- Frontend lives in `src/frontend/` — always cd there before running npm commands
+- TailwindCSS v3 with PostCSS; configured via `tailwind.config.js` and `postcss.config.js`
+- TypeScript project uses split tsconfig: `tsconfig.json` references `tsconfig.app.json` (src/) and `tsconfig.node.json` (vite.config.ts)
+- Vite dev server proxies `/api` to `http://localhost:8000` (strips `/api` prefix)
+- `npm run typecheck` runs `tsc --noEmit`; `npm run build` runs `tsc && vite build`
+
+# Ralph Progress Log
+Started: Sun Mar 22 13:10:19 PDT 2026
+---
+
+## 2026-03-22 - US-007
+- Updated `src/frontend/src/App.tsx` to compose all components
+- Parallel fetch with `Promise.all` for summary, supervisor, and inverters
+- Auto-refresh every 30s with `setInterval`, cleared on unmount
+- Loading state on initial load; error banner with last-successful data preserved
+- 'Last updated: HH:MM:SS' timestamp in header
+- Used `useRef` pattern for fetchData to avoid stale closure in setInterval
+- **Learnings for future iterations:**
+  - Use `useRef` to hold latest fetch function ref — avoids stale closure in setInterval without deps array issues
+  - Error state kept while showing old data: `error && data &&` check
+  - `Promise.all` return types are inferred automatically from typed async functions
+---
+
+## 2026-03-22 - US-006
+- Created `src/frontend/src/components/SupervisorHealth.tsx`
+- Shows firmware, uptime, CPU load, memory, flash, comm errors, last data time
+- State badge: green for 'working', yellow for anything else
+- Last data time formatted with `toLocaleString()` for local timezone display
+- **Learnings for future iterations:**
+  - `React.ReactNode` type needed for Row value prop when mixing strings and numbers
+  - `state.toLowerCase() === 'working'` for case-insensitive state comparison
+---
+
+## 2026-03-22 - US-005
+- Created `src/frontend/src/components/InverterGrid.tsx`
+- Responsive grid: 2 cols mobile, 3 sm, 4 md, 5 lg, 6 xl
+- Non-producing cards have red border + reduced opacity
+- Shows last 6 chars of serial, power (W/kW), state badge, temp, lifetime kWh
+- **Learnings for future iterations:**
+  - Use `inv.serial ?? i` as key when serial may be null
+  - Duplicated `formatPower` from MetricCards — could extract to a utils file in future
+---
+
+## 2026-03-22 - US-004
+- Created `src/frontend/src/components/PanelStatus.tsx`
+- Shows online/offline counts with colored dot indicators and total count
+- Lists offline serial numbers when offline_serials is non-empty
+- Accepts `SolarSummary['panels']` as prop (destructured shape)
+- **Learnings for future iterations:**
+  - Use `SolarSummary['panels']` type for the prop to avoid re-defining the shape
+---
+
+## 2026-03-22 - US-003
+- Created `src/frontend/src/components/MetricCards.tsx`
+- Shows Solar Production, Home Consumption, and Net Grid cards
+- Net Grid uses green border when exporting, red border when importing
+- Power formatted as W (<1000) or kW (>=1000) with 2 decimal places for kW
+- **Learnings for future iterations:**
+  - Components use named exports (not default) for consistency
+  - Grid layout: `grid-cols-1 sm:grid-cols-3` for 3-card rows
+  - `consumption.current_w` can be null — default to 0 when null
+---
+
+## 2026-03-22 - US-002
+- Created `src/frontend/src/types/solar.ts` with interfaces: SolarSummary, SupervisorInfo, Inverter, Meter
+- Created `src/frontend/src/api/solarApi.ts` with fetchSummary(), fetchSupervisor(), fetchInverters(), fetchMeters()
+- API base URL defaults to `http://localhost:8000`, configurable via `VITE_API_URL` env var
+- All functions use generic `apiFetch<T>` helper that throws on non-ok responses
+- **Learnings for future iterations:**
+  - Backend wraps responses: `/solar/supervisor` returns `{ timestamp, supervisor }`, `/solar/inverters` returns `{ timestamp, inverter_count, inverters }`, `/solar/summary` returns the SolarSummary directly
+  - Use `import.meta.env.VITE_API_URL` for Vite env vars (prefix must be VITE_)
+---
+
+## 2026-03-22 - US-001
+- Scaffolded Vite + React + TypeScript + TailwindCSS project in `src/frontend/`
+- Files created: `.gitignore`, `index.html`, `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `tailwind.config.js`, `postcss.config.js`, `src/main.tsx`, `src/App.tsx`, `src/index.css`
+- **Learnings for future iterations:**
+  - Use split tsconfig pattern (tsconfig.json → tsconfig.app.json + tsconfig.node.json) for Vite projects
+  - Must add `.gitignore` before staging to avoid committing `node_modules/` and `dist/`
+  - `npm run build` produces `dist/` folder; both typecheck and build pass cleanly
+---
