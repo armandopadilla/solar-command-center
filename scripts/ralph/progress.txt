@@ -9,6 +9,16 @@
 Started: Sun Mar 22 13:10:19 PDT 2026
 ---
 
+## 2026-03-22 - US-008
+- Added `overflow-x: hidden` + `width: 100%` to html/body in `index.css` via Tailwind `@layer base`
+- Added `w-full` to root App div to prevent horizontal scroll
+- Dark theme (slate-900 bg, white text), header with title+timestamp, responsive grid sections all inherited from US-007
+- MetricCards `sm:grid-cols-3` and sections `md:grid-cols-2` fulfill responsive breakpoint requirements
+- **Learnings for future iterations:**
+  - Prevent horizontal scroll with `overflow-x: hidden` in `@layer base` in index.css
+  - Most layout polish should be done alongside component/assembly work, not as a separate pass
+---
+
 ## 2026-03-22 - US-007
 - Updated `src/frontend/src/App.tsx` to compose all components
 - Parallel fetch with `Promise.all` for summary, supervisor, and inverters
