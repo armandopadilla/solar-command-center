@@ -162,7 +162,7 @@
         "When i click on the tool tip, I should see a layover that describes what the card is tracking, or measuring."
       ],
       "priority": 11,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {

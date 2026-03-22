@@ -1,3 +1,14 @@
+## 2026-03-22 - US-011
+- Added tooltip (?) button to top-right corner of each MetricCard in `src/frontend/src/components/MetricCards.tsx`
+- Clicking the icon opens a modal overlay (`TooltipOverlay`) with a title and description of what the card measures
+- Overlay closes on backdrop click or × button
+- Each card has a unique description: Solar Production, Home Consumption, Net Grid (exporting/importing variants)
+- **Learnings for future iterations:**
+  - Modal overlay pattern: `fixed inset-0 z-50 bg-black/60` backdrop + centered content div; `stopPropagation` on inner div prevents accidental close
+  - `useState` for local open/close state works cleanly without a global modal system
+  - Net Grid tooltip description is dynamic based on `isExporting` state
+---
+
 ## 2026-03-22 - US-009
 - Created `src/frontend/src/components/EnergyFlow.tsx` — SVG energy flow diagram
 - Updated `src/frontend/src/App.tsx` to render `EnergyFlow` at the top of the dashboard
