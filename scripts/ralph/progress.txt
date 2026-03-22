@@ -1,3 +1,17 @@
+## 2026-03-22 - US-009
+- Created `src/frontend/src/components/EnergyFlow.tsx` — SVG energy flow diagram
+- Updated `src/frontend/src/App.tsx` to render `EnergyFlow` at the top of the dashboard
+- Diagram shows three nodes: Solar (top), House (center), Grid (right) connected by dashed lines
+- Animated particles use SVG `<animateMotion>` with multiple staggered circles (0s, 0.6s, 1.2s offsets) for a flowing effect
+- Flow direction: Solar→House when producing, Grid→House when importing, House→Grid when exporting
+- 50W threshold used to filter sensor noise (no animation below 50W delta)
+- **Learnings for future iterations:**
+  - SVG `<animateMotion path="M... L...">` works natively in browsers for animated particles along a path
+  - Stagger multiple `<animateMotion>` elements with `begin` offset for a continuous flow look
+  - `animateMotion` is valid JSX in React with TypeScript's SVG types — no extra type imports needed
+  - A small threshold (50W) prevents oscillating animations near zero
+---
+
 ## Codebase Patterns
 - Frontend lives in `src/frontend/` — always cd there before running npm commands
 - TailwindCSS v3 with PostCSS; configured via `tailwind.config.js` and `postcss.config.js`
