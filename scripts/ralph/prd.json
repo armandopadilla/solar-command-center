@@ -198,7 +198,7 @@
         "I will see the value be Solar Production minus Current value of Home Consuption"
       ],
       "priority": 14,
-      "passes": false,
+      "passes": true,
       "notes": ""
     }
   ]

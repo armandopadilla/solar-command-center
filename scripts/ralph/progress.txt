@@ -1,3 +1,12 @@
+## 2026-03-22 - US-014
+- Updated `src/frontend/src/components/MetricCards.tsx`: Home Consumption card now shows `productionW - consumptionW` formatted as kW
+- Added `formatKW` helper that always displays in kW (2 decimal places)
+- Updated Home Consumption tooltip description to reflect the new derived value
+- **Learnings for future iterations:**
+  - `formatKW` is now separate from `formatPower` — use `formatKW` when kW-only display is required
+  - Home Consumption value = Solar Production - raw consumption sensor reading (not raw consumption alone)
+---
+
 ## 2026-03-22 - US-013
 - Removed the "Net Grid" card from `src/frontend/src/components/MetricCards.tsx`
 - Removed `isExporting` variable (was only used by Net Grid card)
