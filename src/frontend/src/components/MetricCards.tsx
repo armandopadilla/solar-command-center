@@ -80,10 +80,11 @@ function formatKW(watts: number): string {
 }
 
 export function MetricCards({ summary }: Props) {
+  console.log(summary)
   const productionW = summary.production.current_w
   const consumptionW = summary.consumption.current_w ?? 0
-  const homeConsumptionW = productionW - consumptionW
-  const gridExportW = consumptionW - productionW
+  const homeConsumptionW = productionW + consumptionW
+  const gridExportW = productionW - homeConsumptionW
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -97,10 +98,10 @@ export function MetricCards({ summary }: Props) {
         }}
       />
       <MetricCard
-        label="Home Consumption"
+        label="Home Usage"
         value={formatKW(homeConsumptionW)}
         tooltip={{
-          title: 'Home Consumption',
+          title: 'Home Usage',
           description:
             'The net power difference between solar production and home usage, shown in kilowatts (kW). A positive value means you are producing more than consuming; negative means drawing from the grid.',
         }}
