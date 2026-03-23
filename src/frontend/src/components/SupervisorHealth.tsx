@@ -13,8 +13,31 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   )
 }
 
+function ordinalSuffix(n: number): string {
+  if (n >= 11 && n <= 13) return 'th'
+  switch (n % 10) {
+    case 1: return 'st'
+    case 2: return 'nd'
+    case 3: return 'rd'
+    default: return 'th'
+  }
+}
+
 function formatLastDataTime(raw: string | null): string {
   if (!raw) return 'N/A'
+
+  // Handle comma-separated format: YEAR,MONTH,DAY,HOUR,MINUTES,SECONDS
+  const parts = raw.split(',')
+  if (parts.length === 6) {
+    const [year, month, day, hour, minute] = parts.map(Number)
+    const months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.']
+    const monthStr = months[month - 1] ?? 'N/A'
+    const h12 = hour % 12 || 12
+    const ampm = hour < 12 ? 'AM' : 'PM'
+    const minStr = String(minute).padStart(2, '0')
+    return `${monthStr} ${day}${ordinalSuffix(day)}, ${year} ${h12}:${minStr}${ampm}`
+  }
+
   const date = new Date(raw)
   if (isNaN(date.getTime())) return raw
   return date.toLocaleString()
