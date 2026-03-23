@@ -1,3 +1,20 @@
+## 2026-03-23 - US-021
+- Updated `src/frontend/src/App.tsx`: wrapped EnergyFlow and SupervisorHealth in a flex row (`flex flex-col md:flex-row gap-6`)
+- EnergyFlow gets `md:w-3/5`, SupervisorHealth gets `md:w-2/5`; both are full-width on mobile (stacked)
+- Moved MetricCards below the Energy Flow / Gateway Health row
+- **Learnings for future iterations:**
+  - Tailwind `md:flex-row` with `md:w-3/5` / `md:w-2/5` gives a 60/40 split that collapses to stacked on mobile
+  - Wrap sibling sections in a single flex container to achieve side-by-side desktop layout without CSS grid
+---
+
+## 2026-03-23 - US-020
+- Updated `src/frontend/src/components/SupervisorHealth.tsx`: removed time portion from `formatLastDataTime`, now outputs only date as "Mar. 23rd, 2026"
+- Changed destructuring from `[year, month, day, hour, minute]` to individual string vars for only the first 3 parts, avoiding unused variable warnings
+- **Learnings for future iterations:**
+  - US-019 had date+time format; US-020 is a bug fix removing the time — only date remains
+  - When only using part of the comma-separated `last_data_time`, destructure only what's needed or slice the array
+---
+
 ## 2026-03-23 - US-019
 - Updated `src/frontend/src/components/SupervisorHealth.tsx`: replaced `formatLastDataTime` to handle comma-separated format `YEAR,MONTH,DAY,HOUR,MINUTES,SECONDS`
 - New format output: `Mar. 23rd, 2026 5:09PM` (month abbreviation with dot, ordinal day, 12-hour time with AM/PM)
