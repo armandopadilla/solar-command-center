@@ -46,12 +46,13 @@ export function EnergyFlow({ summary }: Props) {
   const isExporting = netGrid > 50
 
   // Layout: Solar (left) → House (center) → Grid (right), all on same horizontal axis
+  // Nodes centered vertically in the 280px viewBox
   const NODE_R = 42
-  const sy = 165,
+  const sy = 110,
     sx = 80  // Solar (left)
-  const hy = 165,
+  const hy = 110,
     hx = 200 // House (center)
-  const gy = 165,
+  const gy = 110,
     gx = 320 // Grid (right)
 
   const solarToHousePath = `M${sx + NODE_R},${sy} L${hx - NODE_R},${hy}`
@@ -262,7 +263,7 @@ export function EnergyFlow({ summary }: Props) {
         {/* Status text */}
         <text
           x="200"
-          y="266"
+          y="211"
           textAnchor="middle"
           fill={isImporting ? '#f59e0b' : isExporting ? '#22c55e' : '#64748b'}
           fontSize="12"
