@@ -1,3 +1,12 @@
+## 2026-03-22 - US-013
+- Removed the "Net Grid" card from `src/frontend/src/components/MetricCards.tsx`
+- Removed `isExporting` variable (was only used by Net Grid card)
+- Updated grid from `sm:grid-cols-2 lg:grid-cols-4` back to `sm:grid-cols-3` for 3-card layout
+- Three cards remain: Solar Production, Home Consumption, Grid Export
+- **Learnings for future iterations:**
+  - When reducing from 4 to 3 cards, revert to `sm:grid-cols-3` single breakpoint layout
+---
+
 ## 2026-03-22 - US-012
 - Added 4th "Grid Export" card to `src/frontend/src/components/MetricCards.tsx`
 - Grid Export shows `max(0, netW)` — the surplus power being sent back to the grid

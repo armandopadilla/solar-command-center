@@ -176,6 +176,30 @@
       "priority": 12,
       "passes": true,
       "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Remove export card",
+      "description": "As a user I no do want to see the Net Grid card on top.",
+      "acceptanceCriteria": [
+        "I will not see the Net Grid at the top.",
+        "I will only see 3 cards, Solar Production, Home Consumption, Grid Export"
+      ],
+      "priority": 13,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Update Home Consuption Card value",
+      "description": "As a user I want to see the value of the Home Consumption card to be Solar Production minus the current value of Home Consumption.",
+      "acceptanceCriteria": [
+        "I will see the Home Consumption value represented as kW instead of W",
+        "I will see the value be Solar Production minus Current value of Home Consuption"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
     }
   ]
 }
