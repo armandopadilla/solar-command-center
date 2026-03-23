@@ -1,3 +1,23 @@
+## 2026-03-23 - US-019
+- Updated `src/frontend/src/components/SupervisorHealth.tsx`: replaced `formatLastDataTime` to handle comma-separated format `YEAR,MONTH,DAY,HOUR,MINUTES,SECONDS`
+- New format output: `Mar. 23rd, 2026 5:09PM` (month abbreviation with dot, ordinal day, 12-hour time with AM/PM)
+- Fallback to `new Date(raw).toLocaleString()` for other formats
+- Added `ordinalSuffix` helper for 1st/2nd/3rd/th suffixes with 11th/12th/13th exception
+- **Learnings for future iterations:**
+  - `last_data_time` from the backend arrives as comma-separated `YEAR,MONTH,DAY,HOUR,MINUTES,SECONDS` — `new Date()` cannot parse this natively
+  - Month abbreviations: May has no dot, all others do (Jan., Feb., Mar., etc.)
+---
+
+## 2026-03-23 - US-018
+- Updated `src/frontend/src/components/EnergyFlow.tsx`: moved node y-coordinate from 165 to 110 to center content vertically in the 280px viewBox
+- Updated status text y from 266 to 211 to maintain relative position
+- Content (top of circles to status text) is now centered: (280-143)/2 + NODE_R ≈ 110
+- **Learnings for future iterations:**
+  - EnergyFlow uses a `0 0 400 280` SVG viewBox; all node positions are hardcoded SVG coordinates
+  - To vertically center SVG content: calculate content height, then set node_y = (viewBox_height - content_height) / 2 + NODE_R
+  - Status text y must also be adjusted when shifting node positions (it was hardcoded at absolute y=266)
+---
+
 ## 2026-03-23 - US-017
 - Updated `src/frontend/src/components/InverterGrid.tsx`: added Panel Status summary (online/offline/total counts + offline serial list) at the top of the card
 - Renamed card title from "Inverters (N)" to "Solar Panels"

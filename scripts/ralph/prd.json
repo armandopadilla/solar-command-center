@@ -248,7 +248,7 @@
         "I will see the images centered in the card."
       ],
       "priority": 18,
-      "passes": false,
+      "passes": true,
       "notes": ""
     },
     {
@@ -259,7 +259,7 @@
         "I will see the value of Last Data as Oct. 3rd 1981, 10:30PM"
       ],
       "priority": 19,
-      "passes": false,
+      "passes": true,
       "notes": "The structure of 2026,03,23,17,09,03 is YEAR, MONTH, DAY, HOUR, MINUTES, SECONDS"
     }
   ]
