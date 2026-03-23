@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { fetchSummary, fetchSupervisor, fetchInverters } from './api/solarApi'
 import type { SolarSummary, SupervisorInfo, Inverter } from './types/solar'
 import { MetricCards } from './components/MetricCards'
-import { PanelStatus } from './components/PanelStatus'
 import { InverterGrid } from './components/InverterGrid'
 import { SupervisorHealth } from './components/SupervisorHealth'
 import { EnergyFlow } from './components/EnergyFlow'
@@ -77,10 +76,9 @@ export default function App() {
             <EnergyFlow summary={data.summary} />
             <MetricCards summary={data.summary} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <PanelStatus panels={data.summary.panels} />
               <SupervisorHealth supervisor={data.supervisor} />
             </div>
-            <InverterGrid inverters={data.inverters} />
+            <InverterGrid inverters={data.inverters} panels={data.summary.panels} />
           </>
         ) : null}
       </main>

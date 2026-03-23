@@ -1,14 +1,12 @@
-import type { Inverter } from '../types/solar'
+import type { Inverter, SolarSummary } from '../types/solar'
 
 interface Props {
   inverters: Inverter[]
+  panels: SolarSummary['panels']
 }
 
-function formatPower(watts: number): string {
-  if (Math.abs(watts) >= 1000) {
-    return `${(watts / 1000).toFixed(2)} kW`
-  }
-  return `${Math.round(watts)} W`
+function formatKW(watts: number): string {
+  return `${(watts / 1000).toFixed(2)} kW`
 }
 
 function InverterCard({ inverter }: { inverter: Inverter }) {
@@ -33,7 +31,7 @@ function InverterCard({ inverter }: { inverter: Inverter }) {
           {inverter.state ?? 'Unknown'}
         </span>
       </div>
-      <div className="text-xl font-bold text-white">{formatPower(inverter.power_w)}</div>
+      <div className="text-xl font-bold text-white">{formatKW(inverter.power_w)}</div>
       <div className="text-slate-400 text-xs flex flex-col gap-1">
         {inverter.heatsink_temp_c !== null && (
           <span>Temp: {inverter.heatsink_temp_c}°C</span>
@@ -44,12 +42,49 @@ function InverterCard({ inverter }: { inverter: Inverter }) {
   )
 }
 
-export function InverterGrid({ inverters }: Props) {
+export function InverterGrid({ inverters, panels }: Props) {
+  const { total, online, offline, offline_serials } = panels
+
   return (
     <div className="bg-slate-800 rounded-xl p-5">
       <h2 className="text-slate-400 text-sm font-medium uppercase tracking-wide mb-4">
-        Inverters ({inverters.length})
+        Solar Panels
       </h2>
+
+      {/* Panel Status summary */}
+      <div className="flex gap-6 mb-4">
+        <div className="flex items-center gap-2">
+          <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
+          <span className="text-white font-bold text-xl">{online}</span>
+          <span className="text-slate-400 text-sm">Online</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="w-3 h-3 rounded-full bg-red-500 inline-block" />
+          <span className="text-white font-bold text-xl">{offline}</span>
+          <span className="text-slate-400 text-sm">Offline</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-slate-400 text-sm">Total:</span>
+          <span className="text-white font-bold text-xl">{total}</span>
+        </div>
+      </div>
+
+      {offline_serials.length > 0 && (
+        <div className="mb-4">
+          <p className="text-slate-400 text-sm mb-2">Offline panels:</p>
+          <ul className="flex flex-wrap gap-2">
+            {offline_serials.map((serial) => (
+              <li
+                key={serial}
+                className="bg-red-900 text-red-300 text-xs px-2 py-1 rounded font-mono"
+              >
+                {serial}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
         {inverters.map((inv, i) => (
           <InverterCard key={inv.serial ?? i} inverter={inv} />
