@@ -254,7 +254,7 @@
     {
       "id": "US-019",
       "title": "Gateway Health, change date format.",
-      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026 5:09PM",
+      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026",
       "acceptanceCriteria": [
         "I will see the value of Last Data as Oct. 3rd 1981, 10:30PM"
       ],
