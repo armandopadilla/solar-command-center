@@ -1,3 +1,15 @@
+## 2026-03-23 - US-016
+- Updated `src/frontend/src/components/EnergyFlow.tsx`: moved Solar node from top-center to left (horizontal layout: Solar → House → Grid)
+- Replaced `formatPower` (W/kW adaptive) with `formatKW` (always kW, 2 decimal places)
+- Home value now uses `homeConsumptionW = productionW + consumptionW` (identical to Home Usage card)
+- Grid value now uses `gridExportW = productionW - homeConsumptionW` (identical to Grid Export card)
+- ViewBox updated from `0 0 400 330` to `0 0 400 280` for horizontal layout
+- Connection line paths updated from vertical to horizontal
+- **Learnings for future iterations:**
+  - EnergyFlow node positions use SVG coordinates; changing layout means updating both node coords AND animateMotion paths
+  - Home/Grid values in EnergyFlow must stay in sync with MetricCards formulas to match card values
+---
+
 ## 2026-03-23 - US-015
 - Updated `src/frontend/src/components/MetricCards.tsx`: Grid Export card now uses `formatKW` (always kW) and value = `consumptionW - productionW`
 - Removed `netW` and `exportW` variables; replaced with `gridExportW = consumptionW - productionW`

@@ -212,6 +212,20 @@
       "priority": 15,
       "passes": true,
       "notes": ""
+    },
+    {
+      "id": "US-016",
+      "title": "Energy Flow card, change placement of elements and update units.",
+      "description": "As a user I want to see the solar panels, to the left of the house. I want to see all units represented as kW",
+      "acceptanceCriteria": [
+        "I will see the solar panel image to the left of the house.",
+        "I will see all units in kW.",
+        "The Home kW value will be identical to the `Home Usage` card value.",
+        "The Grid's kW value will be identical to the `Grid Export` card value"
+      ],
+      "priority": 16,
+      "passes": true,
+      "notes": "When calculating Home value please see how Home Usage is calculated and use that, do the same with Grid. Use the Grid Export card method of calculation"
     }
   ]
 }
