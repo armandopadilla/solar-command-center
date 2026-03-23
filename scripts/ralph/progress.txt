@@ -1,3 +1,14 @@
+## 2026-03-23 - US-017
+- Updated `src/frontend/src/components/InverterGrid.tsx`: added Panel Status summary (online/offline/total counts + offline serial list) at the top of the card
+- Renamed card title from "Inverters (N)" to "Solar Panels"
+- Replaced `formatPower` (adaptive W/kW) with `formatKW` (always kW) for inverter power values
+- Updated `src/frontend/src/App.tsx`: removed `PanelStatus` import/usage; passed `panels={data.summary.panels}` to `InverterGrid`
+- PanelStatus.tsx is now unused (kept in repo but no longer rendered)
+- **Learnings for future iterations:**
+  - InverterGrid now accepts a `panels` prop of type `SolarSummary['panels']` — pass it from App.tsx
+  - PanelStatus component still exists in the filesystem but is no longer imported; can be deleted in a future cleanup story
+---
+
 ## 2026-03-23 - US-016
 - Updated `src/frontend/src/components/EnergyFlow.tsx`: moved Solar node from top-center to left (horizontal layout: Solar → House → Grid)
 - Replaced `formatPower` (W/kW adaptive) with `formatKW` (always kW, 2 decimal places)

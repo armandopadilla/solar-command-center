@@ -226,6 +226,41 @@
       "priority": 16,
       "passes": true,
       "notes": "When calculating Home value please see how Home Usage is calculated and use that, do the same with Grid. Use the Grid Export card method of calculation"
+    },
+    {
+      "id": "US-017",
+      "title": "Panel Status card, move to Inverters card",
+      "description": "As a user I want to see the information within Panel Status card placed inside the Inverters card.",
+      "acceptanceCriteria": [
+        "I will see the information within Panel Status at the top of the Inverters card. right",
+        "I will see the title of Inverters card changed to Solar Panels",
+        "I will see all W units changed to kW within the Inverters card."
+      ],
+      "priority": 17,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-018",
+      "title": "Energy Flow Card, center images",
+      "description": "The images should be centered to the card. At the moment the images are at the bottom of the card.",
+      "acceptanceCriteria": [
+        "I will see the images centered in the card."
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-019",
+      "title": "Gateway Health, change date format.",
+      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026 5:09PM",
+      "acceptanceCriteria": [
+        "I will see the value of Last Data as Oct. 3rd 1981, 10:30PM"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": "The structure of 2026,03,23,17,09,03 is YEAR, MONTH, DAY, HOUR, MINUTES, SECONDS"
     }
   ]
 }
