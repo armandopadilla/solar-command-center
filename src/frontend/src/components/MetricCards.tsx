@@ -82,9 +82,8 @@ function formatKW(watts: number): string {
 export function MetricCards({ summary }: Props) {
   const productionW = summary.production.current_w
   const consumptionW = summary.consumption.current_w ?? 0
-  const netW = productionW - consumptionW
-  const exportW = Math.max(0, netW)
   const homeConsumptionW = productionW - consumptionW
+  const gridExportW = consumptionW - productionW
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -108,8 +107,8 @@ export function MetricCards({ summary }: Props) {
       />
       <MetricCard
         label="Grid Export"
-        value={formatPower(exportW)}
-        className={exportW > 0 ? 'border border-green-500' : ''}
+        value={formatKW(gridExportW)}
+        className={gridExportW > 0 ? 'border border-green-500' : ''}
         tooltip={{
           title: 'Grid Export',
           description:
