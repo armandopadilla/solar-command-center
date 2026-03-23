@@ -293,7 +293,7 @@
         "The Energy Flow card will be 60% width, while the Gateway Health will be 40% when on desktop. On mobile the Gateway Health card will drop under the Energy Flow card."
       ],
       "priority": 21,
-      "passes": false,
+      "passes": true,
       "notes": ""
     }
   ]

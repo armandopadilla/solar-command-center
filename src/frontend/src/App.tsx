@@ -73,11 +73,15 @@ export default function App() {
           </div>
         ) : data ? (
           <>
-            <EnergyFlow summary={data.summary} />
-            <MetricCards summary={data.summary} />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <SupervisorHealth supervisor={data.supervisor} />
+            <div className="flex flex-col md:flex-row gap-6">
+              <div className="w-full md:w-3/5">
+                <EnergyFlow summary={data.summary} />
+              </div>
+              <div className="w-full md:w-2/5">
+                <SupervisorHealth supervisor={data.supervisor} />
+              </div>
             </div>
+            <MetricCards summary={data.summary} />
             <InverterGrid inverters={data.inverters} panels={data.summary.panels} />
           </>
         ) : null}
