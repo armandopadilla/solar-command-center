@@ -79,12 +79,10 @@ export function MetricCards({ summary }: Props) {
   const productionW = summary.production.current_w
   const consumptionW = summary.consumption.current_w ?? 0
   const netW = productionW - consumptionW
-  const isExporting = netW >= 0
-
   const exportW = Math.max(0, netW)
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <MetricCard
         label="Solar Production"
         value={formatPower(productionW)}
@@ -101,17 +99,6 @@ export function MetricCards({ summary }: Props) {
           title: 'Home Consumption',
           description:
             'The total amount of electricity your home is currently using. This includes all appliances, lighting, HVAC, and other electrical loads active right now.',
-        }}
-      />
-      <MetricCard
-        label={isExporting ? 'Net Grid (Exporting)' : 'Net Grid (Importing)'}
-        value={formatPower(Math.abs(netW))}
-        className={isExporting ? 'border border-green-500' : 'border border-red-500'}
-        tooltip={{
-          title: 'Net Grid',
-          description: isExporting
-            ? 'You are currently exporting power back to the grid. Your solar panels are producing more electricity than your home is consuming. The excess is sent to the utility grid, which may earn you credits.'
-            : 'You are currently importing power from the grid. Your home is consuming more electricity than your solar panels are producing. The shortfall is being supplied by the utility grid.',
         }}
       />
       <MetricCard
