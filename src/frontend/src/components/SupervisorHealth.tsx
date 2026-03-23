@@ -29,13 +29,13 @@ function formatLastDataTime(raw: string | null): string {
   // Handle comma-separated format: YEAR,MONTH,DAY,HOUR,MINUTES,SECONDS
   const parts = raw.split(',')
   if (parts.length === 6) {
-    const [year, month, day, hour, minute] = parts.map(Number)
+    const [yearStr, monthStr2, dayStr] = parts
+    const year = Number(yearStr)
+    const month = Number(monthStr2)
+    const day = Number(dayStr)
     const months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.']
     const monthStr = months[month - 1] ?? 'N/A'
-    const h12 = hour % 12 || 12
-    const ampm = hour < 12 ? 'AM' : 'PM'
-    const minStr = String(minute).padStart(2, '0')
-    return `${monthStr} ${day}${ordinalSuffix(day)}, ${year} ${h12}:${minStr}${ampm}`
+    return `${monthStr} ${day}${ordinalSuffix(day)}, ${year}`
   }
 
   const date = new Date(raw)

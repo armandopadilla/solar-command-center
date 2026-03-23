@@ -254,13 +254,47 @@
     {
       "id": "US-019",
       "title": "Gateway Health, change date format.",
-      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026",
+      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026 5:09PM",
       "acceptanceCriteria": [
         "I will see the value of Last Data as Oct. 3rd 1981, 10:30PM"
       ],
       "priority": 19,
       "passes": true,
       "notes": "The structure of 2026,03,23,17,09,03 is YEAR, MONTH, DAY, HOUR, MINUTES, SECONDS"
+    },
+    {
+      "id": "US-020",
+      "title": "Bug - Gateway Health, change date format.",
+      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026",
+      "acceptanceCriteria": [
+        "I will only see the date value of Last Data as Oct. 3rd 1981"
+      ],
+      "priority": 20,
+      "passes": true,
+      "notes": "The structure of 2026,03,23,17,09,03 is YEAR, MONTH, DAY"
+    },
+    {
+      "id": "US-020",
+      "title": "Bug - Gateway Health, change date format.",
+      "description": "The Gateway Health card contains Last Data values in an unstructured way. Please update so 2026,03,23,17,09,03 turns into Mar. 23rd, 2026",
+      "acceptanceCriteria": [
+        "I will only see the date value of Last Data as Oct. 3rd 1981"
+      ],
+      "priority": 20,
+      "passes": true,
+      "notes": "The structure of 2026,03,23,17,09,03 is YEAR, MONTH, DAY"
+    },
+    {
+      "id": "US-021",
+      "title": "Gateway Health placement, move to right of Energy Flow.",
+      "description": "Move the Gateway Health card to the right of the Energy Flow Card.  Keep the Energy Flow longer than the Gateway Health card.",
+      "acceptanceCriteria": [
+        "I will the Gateway Health card to the right of the Energy Flow card.",
+        "The Energy Flow card will be 60% width, while the Gateway Health will be 40% when on desktop. On mobile the Gateway Health card will drop under the Energy Flow card."
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": ""
     }
   ]
 }
