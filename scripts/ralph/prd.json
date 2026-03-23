@@ -200,6 +200,18 @@
       "priority": 14,
       "passes": true,
       "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Grid Export Card Updates",
+      "description": "As a user I want to see the Grid Export card contain the correct value.  The value is calculated using the equation.  Home Consumption - Solar Production.",
+      "acceptanceCriteria": [
+        "I will see the Grid Exportvalue represented as kW instead of W",
+        "I will see the value be Home Consumption - Solar Production"
+      ],
+      "priority": 15,
+      "passes": true,
+      "notes": ""
     }
   ]
 }

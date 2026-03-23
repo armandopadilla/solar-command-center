@@ -1,3 +1,12 @@
+## 2026-03-23 - US-015
+- Updated `src/frontend/src/components/MetricCards.tsx`: Grid Export card now uses `formatKW` (always kW) and value = `consumptionW - productionW`
+- Removed `netW` and `exportW` variables; replaced with `gridExportW = consumptionW - productionW`
+- Green border still shown when `gridExportW > 0`
+- **Learnings for future iterations:**
+  - Grid Export formula (US-015): `consumptionW - productionW` (opposite of Home Consumption formula)
+  - Both Home Consumption and Grid Export now use `formatKW` for consistent kW display
+---
+
 ## 2026-03-22 - US-014
 - Updated `src/frontend/src/components/MetricCards.tsx`: Home Consumption card now shows `productionW - consumptionW` formatted as kW
 - Added `formatKW` helper that always displays in kW (2 decimal places)
