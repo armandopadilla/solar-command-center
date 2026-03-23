@@ -4,9 +4,8 @@ interface Props {
   summary: SolarSummary
 }
 
-function formatPower(watts: number): string {
-  if (Math.abs(watts) >= 1000) return `${(watts / 1000).toFixed(2)} kW`
-  return `${Math.round(watts)} W`
+function formatKW(watts: number): string {
+  return `${(watts / 1000).toFixed(2)} kW`
 }
 
 function FlowParticles({
@@ -35,26 +34,27 @@ function FlowParticles({
 }
 
 export function EnergyFlow({ summary }: Props) {
-  const production = summary.production.current_w
-  const consumption = summary.consumption.current_w ?? 0
-  const netGrid = production - consumption // positive = exporting, negative = importing
+  const productionW = summary.production.current_w
+  const consumptionW = summary.consumption.current_w ?? 0
+  // Match MetricCards formulas exactly
+  const homeConsumptionW = productionW + consumptionW
+  const gridExportW = productionW - homeConsumptionW
 
-  const isProducing = production > 50
+  const netGrid = productionW - consumptionW // positive = exporting, negative = importing
+  const isProducing = productionW > 50
   const isImporting = netGrid < -50
   const isExporting = netGrid > 50
-  const gridPower = Math.abs(netGrid)
 
-  // Layout positions
-  const sx = 200,
-    sy = 80 // Solar (top center)
-  const hx = 200,
-    hy = 220 // House (center)
-  const gx = 350,
-    gy = 220 // Grid (right)
-
+  // Layout: Solar (left) → House (center) → Grid (right), all on same horizontal axis
   const NODE_R = 42
+  const sy = 165,
+    sx = 80  // Solar (left)
+  const hy = 165,
+    hx = 200 // House (center)
+  const gy = 165,
+    gx = 320 // Grid (right)
 
-  const solarToHousePath = `M${sx},${sy + NODE_R} L${hx},${hy - NODE_R}`
+  const solarToHousePath = `M${sx + NODE_R},${sy} L${hx - NODE_R},${hy}`
   const houseToGridPath = `M${hx + NODE_R},${hy} L${gx - NODE_R},${gy}`
   const gridToHousePath = `M${gx - NODE_R},${gy} L${hx + NODE_R},${hy}`
 
@@ -66,16 +66,16 @@ export function EnergyFlow({ summary }: Props) {
       <p className="text-slate-400 text-sm mb-4">Real-time power distribution</p>
 
       <svg
-        viewBox="0 0 400 330"
+        viewBox="0 0 400 280"
         className="w-full max-w-lg mx-auto block"
         xmlns="http://www.w3.org/2000/svg"
       >
         {/* Connection line: Solar to House */}
         <line
-          x1={sx}
-          y1={sy + NODE_R}
-          x2={hx}
-          y2={hy - NODE_R}
+          x1={sx + NODE_R}
+          y1={sy}
+          x2={hx - NODE_R}
+          y2={hy}
           stroke={isProducing ? '#22c55e' : '#334155'}
           strokeWidth="2"
           strokeDasharray="6 4"
@@ -163,7 +163,7 @@ export function EnergyFlow({ summary }: Props) {
           fontWeight="bold"
           fontFamily="sans-serif"
         >
-          {formatPower(production)}
+          {formatKW(productionW)}
         </text>
 
         {/* ── House Node ── */}
@@ -215,7 +215,7 @@ export function EnergyFlow({ summary }: Props) {
           fontWeight="bold"
           fontFamily="sans-serif"
         >
-          {formatPower(consumption)}
+          {formatKW(homeConsumptionW)}
         </text>
 
         {/* ── Grid Node ── */}
@@ -256,17 +256,13 @@ export function EnergyFlow({ summary }: Props) {
           fontWeight="bold"
           fontFamily="sans-serif"
         >
-          {isImporting
-            ? `↓ ${formatPower(gridPower)}`
-            : isExporting
-              ? `↑ ${formatPower(gridPower)}`
-              : formatPower(0)}
+          {formatKW(gridExportW)}
         </text>
 
         {/* Status text */}
         <text
           x="200"
-          y="316"
+          y="266"
           textAnchor="middle"
           fill={isImporting ? '#f59e0b' : isExporting ? '#22c55e' : '#64748b'}
           fontSize="12"
